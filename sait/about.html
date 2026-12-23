@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О сайте</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        h1 { font-size: 28px; margin: 20px 0 10px; }
+        h2 { font-size: 20px; margin: 25px 0 10px; }
+        p { color: #555; margin-bottom: 10px; }
+        a { color: #2563eb; text-decoration: none; transition: color 0.2s ease; }
+        a:hover { text-decoration: underline; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        main {
+            animation: fadeIn 0.6s ease;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .menu { list-style: none; display: flex; gap: 15px; }
+
+        .menu a {
+            color: #555;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: #2563eb;
+            transition: width 0.25s ease;
+        }
+
+        .menu a:hover::after,
+        .menu a.active::after {
+            width: 100%;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            color: #2563eb;
+        }
+
+        .meme-img {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .meme-img img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .field { margin-bottom: 12px; }
+
+        .field label {
+            display: block;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .field textarea { min-height: 70px; resize: vertical; }
+
+        /* Нормальная кнопка */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            color: #fff;
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+        }
+
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .info { margin-top: 20px; }
+        .info ul { margin-left: 20px; color: #555; font-size: 14px; }
+        .info li {
+            margin-bottom: 5px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .info li:hover {
+            transform: translateX(4px);
+            color: #222;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .nav { flex-direction: column; gap: 8px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html" class="active">О сайте</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>О сайте</h1>
+        <p>сайт с четырьмя мемами. Сделан на хэтэмээл и сиЭСЭС, без нечистой джавы ради 30 баллов.</p>
+
+        <div class="meme-img">
+            <img src="dontswear.png" alt="Не ругайтесь матом">
+        </div>
+
+        <h2>Предложить мем</h2>
+        <form>
+            <div class="field">
+                <label for="title">Название мема</label>
+                <input id="title" type="text" placeholder="Введите название">
+            </div>
+            <div class="field">
+                <label for="desc">Описание</label>
+                <textarea id="desc" placeholder="Введите описание"></textarea>
+            </div>
+            <button type="button" class="btn btn-pulse">Отправить</button>
+        </form>
+    </main>
+
+    <footer class="container">
+        <a href="index.html" class="btn">На главную</a>
+    </footer>
+
+</body>
+</html>
